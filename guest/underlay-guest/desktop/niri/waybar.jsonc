@@ -1,0 +1,16 @@
+// Underlay's starting bar for niri. Nothing in the middle: on the Mac's own
+// display that is where the notch is.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 14,
+    "modules-left": ["niri/workspaces", "niri/window"],
+    "modules-right": ["network", "wireplumber", "battery", "clock"],
+    "niri/workspaces": { "format": "{value}" },
+    "niri/window": { "max-length": 48 },
+    "clock": { "format": "{:%a %e %b  %H:%M}", "tooltip": false },
+    "battery": { "format": "{capacity}%", "format-charging": "{capacity}% +", "tooltip": false },
+    "wireplumber": { "format": "vol {volume}%", "format-muted": "muted", "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" },
+    "network": { "format-ethernet": "online", "format-wifi": "online", "format-disconnected": "offline", "tooltip-format": "{ipaddr}" }
+}

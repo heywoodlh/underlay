@@ -33,12 +33,13 @@ struct FirstAccount {
 /// What the guest sets itself up with on its first boot (setup-desktop in
 /// the guest package); the raw values are the protocol's.
 enum Desktop: UInt8, CaseIterable {
-    case plasma = 2, hyprland = 1, gnome = 3, none = 0
+    case plasma = 2, hyprland = 1, niri = 4, gnome = 3, none = 0
 
     var title: String {
         switch self {
         case .plasma: "KDE Plasma"
         case .hyprland: "Hyprland"
+        case .niri: "Niri"
         case .gnome: "GNOME"
         case .none: "None"
         }
@@ -48,6 +49,7 @@ enum Desktop: UInt8, CaseIterable {
         switch self {
         case .plasma: "A full desktop: panel, windows, settings for everything."
         case .hyprland: "Tiling and keyboard first, with a bar, a launcher and a terminal."
+        case .niri: "Scrollable tiling: windows run in columns across an endless desktop."
         case .gnome: "Quiet and simple, made around the trackpad."
         case .none: "The console, as Arch installs. Add what you like with pacman."
         }

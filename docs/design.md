@@ -146,7 +146,7 @@ first experience. Sound needs a server, and a desktop's network settings
 need NetworkManager.
 
 **Decision.** The image contains no desktop. The first run asks which
-desktop to install (KDE Plasma, Hyprland, GNOME or none), and the guest
+desktop to install (KDE Plasma, Hyprland, Niri, GNOME or none), and the guest
 installs it from Arch's repositories on its first boot, together with a
 sound server, NetworkManager, fonts and a browser.
 
@@ -159,11 +159,11 @@ triple its size.
 - What is installed is current. The cost is a download of one to two
   gigabytes and a few minutes, once.
 - Each desktop receives a starting configuration only where its defaults
-  do not suit the machine. Hyprland receives a complete one, because it
-  ships without a bar, a launcher or usable key bindings. Plasma and
+  do not suit the machine. Hyprland and Niri receive complete ones, because
+  they ship without a bar, a launcher or usable key bindings. Plasma and
   GNOME receive trackpad settings. The files are written once, never over
   an existing file, and are not touched by updates.
-- Plasma and Hyprland start from the login shell on the first console,
+- Plasma, Hyprland and Niri start from the login shell on the first console,
   without a display manager. GNOME uses GDM, because GNOME Shell requires
   a session that logind classifies as graphical.
 - `setup-desktop` is a convenience. Removing it changes nothing else in

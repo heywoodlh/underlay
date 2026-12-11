@@ -289,6 +289,7 @@ pub enum Desktop {
     Hyprland = 1,
     Plasma = 2,
     Gnome = 3,
+    Niri = 4,
 }
 
 impl Desktop {
@@ -299,14 +300,16 @@ impl Desktop {
             Desktop::Hyprland => "hyprland",
             Desktop::Plasma => "plasma",
             Desktop::Gnome => "gnome",
+            Desktop::Niri => "niri",
         }
     }
 
     fn from_bits(b: u8) -> Desktop {
-        match b & 3 {
+        match b & 7 {
             1 => Desktop::Hyprland,
             2 => Desktop::Plasma,
             3 => Desktop::Gnome,
+            4 => Desktop::Niri,
             _ => Desktop::None,
         }
     }
@@ -323,7 +326,7 @@ impl std::fmt::Debug for Account {
 }
 
 impl Account {
-    /// `u8 flags` (bit 0: autologin; bits 1 and 2: the [`Desktop`]), `u8 name length`, `u16 password
+    /// `u8 flags` (bit 0: autologin; bits 1 to 3: the [`Desktop`]), `u8 name length`, `u16 password
     /// length`, the name, the password; UTF-8. Then, where there is a host
     /// name, `u8 length` and the name; a frame may end before it.
     pub fn to_bytes(&self) -> Vec<u8> {
@@ -339,7 +342,7 @@ impl Account {
     }
 
     pub fn from_bytes(b: &[u8]) -> Option<Account> {
-        if b.len() < 4 || b[0] > 7 {
+        if b.len() < 4 || b[0] > 15 {
             return None;
         }
         let name_len = b[1] as usize;
@@ -900,6 +903,10 @@ mod tests {
             host: "work-2".into(),
         };
         roundtrip(Frame::Account(a.clone()));
+        for d in [Desktop::None, Desktop::Hyprland, Desktop::Plasma, Desktop::Gnome, Desktop::Niri] {
+            let each = Account { desktop: d, ..a.clone() };
+            assert_eq!(Account::from_bytes(&each.to_bytes()), Some(each));
+        }
         let old = Account { host: String::new(), ..a.clone() };
         roundtrip(Frame::Account(old.clone()));
         assert_eq!(Account::from_bytes(&old.to_bytes()), Some(old));

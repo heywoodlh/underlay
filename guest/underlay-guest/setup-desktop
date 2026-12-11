@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sets a new guest up with a desktop, as the app's first run asked:
 #
-#   setup-desktop hyprland|plasma|gnome USER
+#   setup-desktop hyprland|niri|plasma|gnome USER
 #
 # Installs what a laptop is expected to have whatever the desktop (a sound
 # server and rtkit, which gives its threads their priority, NetworkManager,
@@ -29,6 +29,13 @@ case $desktop in
         packages=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk kitty fuzzel waybar mako
                   polkit-gnome grim slurp wl-clipboard brightnessctl nautilus libnotify)
         session="start-hyprland" ;;
+    niri)
+        title="Niri"
+        # xwayland-satellite, for the X11 programs niri does not run itself;
+        # the GNOME portal, because niri screenshares through it.
+        packages=(niri xwayland-satellite xdg-desktop-portal-gnome xdg-desktop-portal-gtk kitty fuzzel waybar mako
+                  polkit-gnome grim slurp wl-clipboard brightnessctl nautilus libnotify)
+        session="niri-session -l" ;;
     plasma)
         title="KDE Plasma"
         packages=(plasma-desktop plasma-nm plasma-pa kscreen konsole dolphin ark spectacle
@@ -42,7 +49,7 @@ case $desktop in
                   gnome-text-editor gnome-backgrounds xdg-desktop-portal-gnome xdg-user-dirs-gtk)
         session="" ;;
     *)
-        echo "setup-desktop: hyprland, plasma or gnome" >&2; exit 2 ;;
+        echo "setup-desktop: hyprland, niri, plasma or gnome" >&2; exit 2 ;;
 esac
 
 say() { printf '\n  \033[1m%s\033[0m\n\n' "$1"; }
@@ -95,6 +102,13 @@ case $desktop in
         give hyprland/kitty.conf .config/kitty/kitty.conf
         give hyprland/fuzzel.ini .config/fuzzel/fuzzel.ini
         give hyprland/mako .config/mako/config ;;
+    niri)
+        give niri/config.kdl .config/niri/config.kdl
+        give niri/waybar.jsonc .config/waybar/config.jsonc
+        give niri/waybar.css .config/waybar/style.css
+        give niri/kitty.conf .config/kitty/kitty.conf
+        give niri/fuzzel.ini .config/fuzzel/fuzzel.ini
+        give niri/mako .config/mako/config ;;
     plasma)
         give plasma/kcminputrc .config/kcminputrc
         give plasma/kwinrc .config/kwinrc

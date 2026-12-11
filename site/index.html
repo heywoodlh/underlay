@@ -273,7 +273,7 @@ footer a:hover { color: var(--ink); }
       <div>
         <p class="two">What's inside. <span>Everything involved, from your desktop down to macOS.</span></p>
         <ul class="parts">
-          <li style="--c:#f6f5ef"><b>Your desktop</b><span class="mono">yours</span><span>Hyprland, Plasma, GNOME or whatever you set up.</span></li>
+          <li style="--c:#f6f5ef"><b>Your desktop</b><span class="mono">yours</span><span>Hyprland, Niri, Plasma, GNOME or whatever you set up.</span></li>
           <li style="--c:#62c6f6"><b>Arch Linux ARM</b><span class="mono">unmodified packages</span><span>The official packages, from Arch's own servers.</span></li>
           <li style="--c:#3b78e7"><b>underlayd</b><span class="mono">Rust, libkrun, virtio</span><span>The virtual machine: GPU, disk, network, sound and input.</span></li>
           <li style="--c:#7257d6"><b>The app</b><span class="mono">Swift, Metal</span><span>Puts Linux on the display and sends it your keys and touches.</span></li>
@@ -310,7 +310,7 @@ footer a:hover { color: var(--ink); }
 <script>
 // The desktops the first run offers, one after another.
 (() => {
-  const el = document.getElementById('runs'), names = ['Hyprland', 'KDE Plasma', 'GNOME', 'a bare console', 'your own setup'];
+  const el = document.getElementById('runs'), names = ['Hyprland', 'Niri', 'KDE Plasma', 'GNOME', 'a bare console', 'your own setup'];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
   setInterval(() => {

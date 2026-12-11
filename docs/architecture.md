@@ -495,6 +495,7 @@ desktop. It installs the following from Arch's repositories:
 | Every choice | PipeWire with WirePlumber, NetworkManager, rtkit, fonts and Chromium |
 | KDE Plasma | Plasma and its companions, started from the login shell on the first console |
 | Hyprland | Hyprland with a complete starting configuration, started the same way |
+| Niri | Niri with a complete starting configuration, started from the login shell on the first console |
 | GNOME | GNOME with GDM, because GNOME Shell requires a session that logind classifies as graphical |
 | None | Nothing further |
 

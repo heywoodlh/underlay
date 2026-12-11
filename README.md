@@ -33,7 +33,7 @@ mirrors, builds the disk and boots it.
 | Networking | A server that listens in Linux is reachable at `localhost` on the Mac. |
 | Command line | `underlay CMD` runs a command in Linux from the Mac's terminal. `mac-open` in Linux opens a URL, a shared file or a Mac application. |
 | Desktop integration | Mac applications in the Linux launcher, Linux notifications on the Mac, the Mac's media player exposed over MPRIS, and Touch ID for `sudo` and polkit. |
-| Machines | Several independent Linux installations, one running at a time. The first run offers KDE Plasma, Hyprland, GNOME or a plain console. |
+| Machines | Several independent Linux installations, one running at a time. The first run offers KDE Plasma, Hyprland, Niri, GNOME or a plain console. |
 
 ### Known limitations
 
